@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Assessments & Reports | VANTHEX{% endblock %}
+
+{% block content %}
+
+<section class="reports-page">
+
+    <div class="page-heading">
+        <div class="eyebrow">SECURITY MANAGEMENT</div>
+        <h1>Assessments & <span>Reports.</span></h1>
+        <p>Create and manage your authorized security assessment records.</p>
+    </div>
+
+
+    {% if assessments is not defined %}
+
+    <div class="form-card">
+
+        <h2>Create New Assessment</h2>
+
+        <p>Enter the details of your assessment.</p>
+
+        <form method="POST" action="{{ url_for('assessments') }}">
+
+            <label>Target Name / URL</label>
+
+            <input
+                type="text"
+                name="target"
+                placeholder="Enter authorized target name or URL"
+                required
+            >
+
+            <label>Assessment Type</label>
+
+            <select name="assessment_type" required>
+
+                <option value="General Review">General Review</option>
+                <option value="Configuration Review">Configuration Review</option>
+                <option value="Security Documentation">Security Documentation</option>
+                <option value="Authorized Lab Assessment">Authorized Lab Assessment</option>
+
+            </select>
+
+            <button type="submit" class="btn-primary">
+                Create Assessment →
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow">ASSESSMENT HISTORY</div>
+            <h2>All Records</h2>
+        </div>
+
+        <a href="{{ url_for('assessments') }}" class="btn-primary">
+            + New Assessment
+        </a>
+    </div>
+
+
+    {% if assessments %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Target</th>
+                    <th>Assessment Type</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in assessments %}
+
+                <tr>
+
+                    <td>#{{ item.id }}</td>
+
+                    <td>{{ item.target }}</td>
+
+                    <td>{{ item.assessment_type }}</td>
+
+                    <td>
+                        <span class="status-badge">
+                            {{ item.status }}
+                        </span>
+                    </td>
+
+                    <td>{{ item.created_at }}</td>
+
+                    <td>
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_assessment', assessment_id=item.id) }}"
+                            onsubmit="return confirm('Delete this assessment record?');"
+                        >
+                            <button type="submit" class="delete-button">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h3>No records found.</h3>
+        <p>Your assessment records will appear here.</p>
+    </div>
+
+    {% endif %}
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

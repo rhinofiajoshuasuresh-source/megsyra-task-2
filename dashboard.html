@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | VANTHEX{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="welcome-section">
+
+        <div>
+            <div class="eyebrow">SECURITY INTELLIGENCE / OVERVIEW</div>
+
+            <h1>
+                Welcome back,<br>
+                <span>{{ session.get('username') }}.</span>
+            </h1>
+
+            <p>
+                Manage your security assessments and review
+                your latest activities.
+            </p>
+        </div>
+
+        <a href="{{ url_for('assessments') }}" class="btn-primary">
+            + New Assessment
+        </a>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-label">TOTAL ASSESSMENTS</div>
+            <h2>{{ total }}</h2>
+            <p>All recorded assessments</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">COMPLETED</div>
+            <h2>{{ completed }}</h2>
+            <p>Completed assessments</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">PENDING</div>
+            <h2>{{ pending }}</h2>
+            <p>Awaiting review</p>
+        </div>
+
+    </div>
+
+
+    <section class="recent-section">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">ACTIVITY</div>
+                <h2>Recent Assessments</h2>
+            </div>
+
+            <a href="{{ url_for('reports') }}" class="text-link">
+                View All →
+            </a>
+        </div>
+
+
+        {% if assessments %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Assessment Type</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in assessments %}
+
+                    <tr>
+                        <td>{{ item.target }}</td>
+                        <td>{{ item.assessment_type }}</td>
+                        <td>
+                            <span class="status-badge">
+                                {{ item.status }}
+                            </span>
+                        </td>
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No assessments yet.</h3>
+            <p>Create your first assessment to get started.</p>
+
+            <a href="{{ url_for('assessments') }}" class="btn-primary">
+                Create Assessment →
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

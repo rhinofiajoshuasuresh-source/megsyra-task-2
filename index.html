@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}VANTHEX | Web Security Assessment Lab{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            WEB SECURITY ASSESSMENT LAB
+        </div>
+
+        <h1>
+            Discover vulnerabilities.<br>
+            <span>Strengthen security.</span>
+        </h1>
+
+        <p>
+            VANTHEX is a web-based security assessment platform
+            designed to organize security reviews, document findings
+            and generate assessment reports.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn-primary">
+                Get Started →
+            </a>
+
+            <a href="#features" class="btn-secondary">
+                Explore Platform
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="card-top">
+            <span class="status-dot"></span>
+            SECURITY OVERVIEW
+        </div>
+
+        <div class="hero-stat">
+            <h2>VANTHEX</h2>
+            <p>Assessment Management System</p>
+        </div>
+
+        <div class="hero-line"></div>
+
+        <div class="hero-info">
+            <span>Platform Status</span>
+            <strong>Operational</strong>
+        </div>
+
+        <div class="hero-info">
+            <span>Assessment Records</span>
+            <strong>Organized</strong>
+        </div>
+
+        <div class="hero-info">
+            <span>Report Management</span>
+            <strong>Available</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+        <div class="eyebrow">PLATFORM CAPABILITIES</div>
+        <h2>Everything in one workspace.</h2>
+        <p>Manage your security assessment workflow efficiently.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-number">01</div>
+            <h3>Assessment Management</h3>
+            <p>Organize and maintain security assessment records.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">02</div>
+            <h3>Centralized Dashboard</h3>
+            <p>View assessment statistics and recent activities.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">03</div>
+            <h3>Report Management</h3>
+            <p>Access and manage documented assessment results.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
